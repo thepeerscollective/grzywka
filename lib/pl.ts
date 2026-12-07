@@ -12,7 +12,7 @@ export const DICT: Record<string, string> = {
   'concept site, not a real salon. all photos made for this concept.': 'strona koncepcyjna, to nie jest prawdziwy salon. wszystkie zdjęcia zrobione na potrzeby konceptu.',
   'legal + accessibility': 'informacje prawne i dostępność', 'tue–sat 11–23, sun 12–18': 'wt–sob 11–23, nd 12–18', 'hoża 51, warszawa': 'hoża 51, warszawa', 'ul. hoża 51, warszawa': 'ul. hoża 51, warszawa',
   // cover
-  'aw26 · the fringe issue · 49 zł': 'jz26 · numer o grzywkach · 49 zł', 'aw26 · 49 zł': 'jz26 · 49 zł', '*AW26*': '*JZ26*',
+  'aw26 · the fringe issue · 49 zł': 'jz26 · numer o grzywkach · 49 zł', 'aw26 · the fringe issue': 'jz26 · numer o grzywkach', ' · 49 zł': ' · 49 zł', 'aw26 · 49 zł': 'jz26 · 49 zł', '*AW26*': '*JZ26*',
   'cut it yourself': 'zetnij sama', 'drag the scissors along the rhinestones on her fringe': 'przeciągnij nożyczkami po cyrkoniach na jej grzywce', 'or let the scissors go': 'albo puść nożyczki',
   'p.04 · 10 cuts for now': 's.04 · 10 fryzur na teraz', 'the wolf': 'the wolf', 'is back': 'wraca', '10 new': '10 nowych', 'cuts!': 'cięć!', 'almost. go across her fringe, along the rhinestones.': 'prawie. jedź w poprzek grzywki, po cyrkoniach.', 'swipe along the rhinestones on her fringe': 'przesuń palcem po cyrkoniach na jej grzywce', '✦ cut here': '✦ tnij tutaj',
   'book a chair ✦': 'zarezerwuj fotel ✦', 'oh no.': 'o nie.', 'the fringe, cut at home at 2am': 'grzywka ścięta w domu o 2 w nocy', 'maybe let us': 'może my', 'do it?': 'to zrobimy?',

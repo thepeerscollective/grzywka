@@ -216,3 +216,4 @@
 .findus .tx p { margin: 0; font-size: 20px; }
 .findus .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
 @media (max-width: 760px) { .findus { grid-template-columns: 1fr; } .findus .ph { min-height: 0; aspect-ratio: 4 / 5; } }
+@media (max-width: 600px) { .cover .issue .issue-price { display: none; } }

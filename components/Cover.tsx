@@ -202,7 +202,7 @@ export default function Cover() {
       </div>
 
       <div className="cover-ui">
-        <p className="label issue">aw26 · the fringe issue · 49 zł</p>
+        <p className="label issue"><span>aw26 · the fringe issue</span><span className="issue-price"> · 49 zł</span></p>
 
         {!piece ? (
           <div className="lines">
