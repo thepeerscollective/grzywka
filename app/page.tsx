@@ -3,7 +3,7 @@ import Cover from '@/components/Cover';
 import Lookbook from '@/components/Lookbook';
 import BlowDry from '@/components/BlowDry';
 import { Twinkle } from '@/components/chrome';
-import { ADDRESS, HOURS, PHONE, TEAM, TEL, img } from '@/lib/data';
+import { ADDRESS, HOURS, PHONE, TEL, img } from '@/lib/data';
 import './home.css';
 
 export default function Home() {
@@ -12,18 +12,6 @@ export default function Home() {
       <Cover />
       <Lookbook />
       <BlowDry />
-      <section className="team-strip" aria-labelledby="team-t">
-        <h2 id="team-t" className="display">the girls with the scissors</h2>
-        <div className="team-grid">
-          {TEAM.map((t) => (
-            <Link key={t.slug} href="/prices/#team" className="team-card">
-              <span className="ph" style={{ display: 'block' }}><img src={img(t.slug)} alt={`${t.name}, ${t.role}`} loading="lazy" /></span>
-              <span className="nm" style={{ display: 'block' }}>{t.name}</span>
-              <span className="label">{t.role} · favourite: the {t.fav}</span>
-            </Link>
-          ))}
-        </div>
-      </section>
       <section className="findus" aria-labelledby="find-t">
         <div className="ph">
           <img className="main" src={img('shopfront')} alt="the salon at night, a pink neon grzywka sign in the window and a girl on a flip phone outside" loading="lazy" />

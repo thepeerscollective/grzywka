@@ -125,3 +125,12 @@ button { font: inherit; color: inherit; }
 .star-burst::after { background: var(--blue); }
 .star-burst span { position: relative; z-index: 1; font: 900 15px/.95 var(--head); text-transform: uppercase; text-align: center; color: var(--pink); }
 .star-burst small { display: block; font: 700 9px/1 var(--head); color: var(--ink); margin-bottom: 4px; }
+.loader { overflow: hidden; }
+@media (max-width: 700px) { .flip img { width: 48px; } .flip .label { font-size: 8px; padding: 6px 9px; } }
+/* language switch */
+html.tr body { visibility: hidden; }
+.header .lang { display: inline-flex; gap: 4px; align-items: center; font: 400 11px/1 var(--label); letter-spacing: .08em; margin-left: 22px; }
+.header .lang button { color: inherit; opacity: .5; background: none; border: 0; padding: 8px 2px; font: inherit; cursor: pointer; }
+.header .lang button[aria-pressed='true'] { opacity: 1; text-decoration: underline; text-underline-offset: 5px; }
+.header nav { margin-left: auto; }
+@media (max-width: 900px) { .header .lang { margin-left: auto; margin-right: 12px; } }

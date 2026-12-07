@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import Lang from './Lang';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { ADDRESS, HOURS, PHONE, TEL, img } from '@/lib/data';
@@ -28,6 +29,7 @@ export function Header() {
           <Link key={l} href={h} onClick={() => setOpen(false)} aria-current={(h === '/prices/' && path === '/prices/') || (h === '/book/' && path === '/book/') ? 'page' : undefined}>{l}</Link>
         ))}
       </nav>
+      <Lang />
       <button className="pill chrome menu-btn" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>{open ? 'close' : 'menu'}</button>
     </header>
   );
@@ -37,7 +39,15 @@ export function FlipPhone() {
   const [mobile, setMobile] = useState(false);
   const [away, setAway] = useState(false);
   const path = usePathname();
+  const [hid, setHid] = useState(false);
   useEffect(() => { setMobile(window.matchMedia('(pointer: coarse)').matches); }, []);
+  // tucks away while you scroll down so it never sits on the text, comes back when you scroll up or stop
+  useEffect(() => {
+    let last = window.scrollY; let t: ReturnType<typeof setTimeout>;
+    const on = () => { const y = window.scrollY; if (Math.abs(y - last) > 6) { setHid(y > last); last = y; } clearTimeout(t); t = setTimeout(() => setHid(false), 900); };
+    window.addEventListener('scroll', on, { passive: true });
+    return () => { window.removeEventListener('scroll', on); clearTimeout(t); };
+  }, []);
   // the cover already has its own button + barcode in that corner
   useEffect(() => {
     const c = document.querySelector('.cover');
@@ -54,8 +64,8 @@ export function FlipPhone() {
     </>
   );
   return mobile
-    ? <a href={TEL} className={`flip ${away ? 'away' : ''}`} aria-label={`call the salon, ${PHONE}`}>{inner}</a>
-    : <Link href="/book/#call" className={`flip ${away ? 'away' : ''}`} aria-label={`call the salon, ${PHONE}`}>{inner}</Link>;
+    ? <a href={TEL} className={`flip ${away || hid ? 'away' : ''}`} aria-label={`call the salon, ${PHONE}`}>{inner}</a>
+    : <Link href="/book/#call" className={`flip ${away || hid ? 'away' : ''}`} aria-label={`call the salon, ${PHONE}`}>{inner}</Link>;
 }
 
 export function Loader() {
@@ -73,7 +83,7 @@ export function Loader() {
   return (
     <div className={`loader ${state === 'out' ? 'out' : ''}`} aria-hidden>
       <img src={img('silhouette')} alt="" width={520} height={520} />
-      <span className="label">grzywka · loading the looks</span>
+      <span className="label">grzywka, loading the looks</span>
     </div>
   );
 }
@@ -114,7 +124,7 @@ export function Footer() {
           <a className="pill chrome" href="https://instagram.com/" target="_blank" rel="noreferrer">instagram</a>
         </nav>
       </div>
-      <p className="small">concept site · not a real salon · all photos made for this concept · <Link href="/legal/" className="small">legal + accessibility</Link></p>
+      <p className="small">concept site, not a real salon. all photos made for this concept. <Link href="/legal/" className="small">legal + accessibility</Link></p>
     </footer>
   );
 }

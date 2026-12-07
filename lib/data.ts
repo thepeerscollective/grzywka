@@ -3,7 +3,7 @@ export const img = (n: string) => `${BASE}/img/${n}.webp`;
 export const media = (n: string) => `${BASE}/media/${n}`;
 
 export const ADDRESS = 'ul. hoża 51, warszawa';
-export const HOURS = 'tue–sat 11–23 · sun 12–18';
+export const HOURS = 'tue–sat 11–23, sun 12–18';
 export const PHONE = '+48 22 100 20 26';
 export const TEL = 'tel:+48221002026';
 
@@ -42,7 +42,7 @@ export const PRICES: { group: string; rows: [string, string][] }[] = [
 ];
 
 export const TEAM = [
-  { slug: 'kasia', name: 'kasia', role: 'owner · cuts since 2014', fav: 'micro', line: 'opened grzywka because nobody would cut her a fringe high enough. still the only one allowed near a micro.' },
+  { slug: 'kasia', name: 'kasia', role: 'owner, cuts since 2014', fav: 'micro', line: 'opened grzywka because nobody would cut her a fringe high enough. still the only one allowed near a micro.' },
   { slug: 'ola', name: 'ola', role: 'colour, bleach + braids', fav: 'bleach', line: 'pink since 2019. will talk you into platinum, then braid it for six hours with the playlist on.' },
   { slug: 'bartek', name: 'bartek', role: 'shags, wolves, blow-dries', fav: 'wolf', line: 'sings into the hair dryer. cuts the wolf like he invented it. maybe he did.' },
 ] as const;

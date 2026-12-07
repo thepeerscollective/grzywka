@@ -15,14 +15,14 @@ const LONG = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 
 const MON = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 
 export default function BookForm() {
-  const [look, setLook] = useState('wolf');
-  const [who, setWho] = useState('anyone');
+  const [look, setLook] = useState('');
+  const [who, setWho] = useState('');
   const [days, setDays] = useState<{ v: string; label: string; long: string; sun: boolean }[]>([]);
   const [day, setDay] = useState('');
   const [time, setTime] = useState('');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
-  const [err, setErr] = useState<{ name?: string; phone?: string }>({});
+  const [err, setErr] = useState<{ name?: string; phone?: string; look?: string; who?: string; day?: string; time?: string }>({});
   const [done, setDone] = useState(false);
 
   useEffect(() => {
@@ -36,10 +36,11 @@ export default function BookForm() {
       if (d.getDay() === 1) continue; // closed mondays
       out.push({ v: d.toISOString().slice(0, 10), label: `${DAYS[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`, long: LONG[d.getDay()], sun: d.getDay() === 0 });
     }
-    setDays(out); setDay(out[0].v);
+    setDays(out);
   }, []);
 
-  const sel = OPTIONS.find((o) => o.slug === look)!;
+  const sel = OPTIONS.find((o) => o.slug === look);
+  const pic = sel ?? OPTIONS[0];
   const dd = days.find((x) => x.v === day);
   const times = useMemo(() => {
     const [a, b] = dd?.sun ? [12, 17] : [11, 22];
@@ -47,15 +48,19 @@ export default function BookForm() {
     for (let h = a; h <= b; h++) { t.push(`${h}:00`); if (h < b) t.push(`${h}:30`); }
     return t;
   }, [dd]);
-  useEffect(() => { if (!times.includes(time)) setTime(times[Math.min(8, times.length - 1)]); }, [times, time]);
+  useEffect(() => { if (time && !times.includes(time)) setTime(''); }, [times, time]);
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     const er: typeof err = {};
+    if (!look) er.look = 'pick a look first.';
+    if (!who) er.who = 'pick who cuts, or anyone.';
+    if (!day) er.day = 'pick a day.';
+    if (!time) er.time = 'pick a time.';
     if (!name.trim()) er.name = 'we need a name to shout across the salon.';
     if (phone.replace(/\D/g, '').length < 9) er.phone = 'a phone number with at least 9 digits, so we can text you.';
     setErr(er);
-    if (Object.keys(er).length) { document.getElementById(er.name ? 'f-name' : 'f-phone')?.focus(); return; }
+    if (Object.keys(er).length) { const k = Object.keys(er)[0]; document.getElementById(k === 'look' ? 'f-look' : 'f-' + (k === 'who' ? 'with' : k))?.focus(); return; }
     setDone(true);
     document.getElementById('book-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
@@ -66,7 +71,8 @@ export default function BookForm() {
         <form className="book-form" onSubmit={submit} noValidate>
           <h1 className="display">book a look</h1>
           <fieldset className="looks-pick">
-            <legend className="label">which look · <span className="pink">{sel.name}</span></legend>
+            <legend className="label" id="f-look" tabIndex={-1}>which look{sel && <>: <span className="pink">{sel.name}</span></>}</legend>
+            {err.look && <p className="err">{err.look}</p>}
             <div className="picks">
               {OPTIONS.map((o) => (
                 <label key={o.slug} className={look === o.slug ? 'on' : ''}>
@@ -76,27 +82,33 @@ export default function BookForm() {
                 </label>
               ))}
             </div>
-            <p className="label grey">{sel.time} · {sel.from}</p>
+            {sel && <p className="label grey">{sel.time}, {sel.from}</p>}
           </fieldset>
           <div className="f">
             <label className="label" htmlFor="f-with">with</label>
             <select id="f-with" value={who} onChange={(e) => setWho(e.target.value)}>
+              <option value="" disabled>pick</option>
               <option value="anyone">anyone, surprise me</option>
-              {TEAM.map((t) => <option key={t.slug} value={t.slug}>{t.name} · {t.role}</option>)}
+              {TEAM.map((t) => <option key={t.slug} value={t.slug}>{t.name}, {t.role}</option>)}
             </select>
+            {err.who && <p className="err">{err.who}</p>}
           </div>
           <div className="two">
             <div className="f">
               <label className="label" htmlFor="f-day">day</label>
               <select id="f-day" value={day} onChange={(e) => setDay(e.target.value)}>
+                <option value="" disabled>pick</option>
                 {days.map((x) => <option key={x.v} value={x.v}>{x.label}</option>)}
               </select>
+              {err.day && <p className="err">{err.day}</p>}
             </div>
             <div className="f">
               <label className="label" htmlFor="f-time">time</label>
-              <select id="f-time" value={time} onChange={(e) => setTime(e.target.value)}>
+              <select id="f-time" value={time} onChange={(e) => setTime(e.target.value)} disabled={!day}>
+                <option value="" disabled>{day ? 'pick' : 'pick a day first'}</option>
                 {times.map((t) => <option key={t}>{t}</option>)}
               </select>
+              {err.time && <p className="err">{err.time}</p>}
             </div>
           </div>
           <div className="two">
@@ -111,17 +123,17 @@ export default function BookForm() {
               {err.phone && <p id="e-phone" className="err">{err.phone}</p>}
             </div>
           </div>
-          <button className="pill hot submit" type="submit">book {sel.name}</button>
+          <button className="pill hot submit" type="submit">{sel ? `book ${sel.name}` : 'book'}</button>
           <p className="small">you pay in the chair. cancel up to 24h before. this is a concept site, so nothing actually gets booked.</p>
         </form>
 
         <div id="book-card" className={`book-card ${done ? 'done' : ''}`} aria-live="polite">
-          <img className="main" key={sel.pic} src={img(sel.pic === sel.slug ? sel.slug : sel.pic)} alt={`${sel.name}, the photo you picked`} />
+          <img className="main" key={pic.pic} src={img(pic.pic === pic.slug ? pic.slug : pic.pic)} alt={sel ? `${sel.name}, the photo you picked` : ''} />
           <Twinkle style={{ right: '7%', top: '5%' }} />
           <p className="display see">
-            {done ? <>see you {dd?.long}, {sel.short}.</> : <>{sel.name}.</>}
+            {done && sel ? <>see you {dd?.long}, {sel.short}.</> : sel ? <>{sel.name}.</> : <>which one?</>}
           </p>
-          {done && <p className="label conf">{dd?.label} · {time} · with {who === 'anyone' ? 'whoever’s free' : who} · we’ll text {phone}</p>}
+          {done && <p className="label conf">{dd?.label}, {time}, with {who === 'anyone' ? 'whoever’s free' : who}. we’ll text {phone}</p>}
         </div>
       </section>
 

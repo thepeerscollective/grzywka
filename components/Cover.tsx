@@ -209,7 +209,7 @@ export default function Cover() {
             <p className="bar">cut it yourself</p>
             <p className="howto" role="status">
               {nudge ? 'almost. go across her fringe, along the rhinestones.' : fine ? 'drag the scissors along the rhinestones on her fringe' : 'swipe along the rhinestones on her fringe'}
-              {' '}<button className="textbtn" onClick={auto}>or cut it for me</button>
+              {' '}<button className="textbtn" onClick={auto}>or let the scissors go</button>
             </p>
             <p className="label kicker">p.04 · 10 cuts for now</p>
             <a className="display feature" href="#lookbook">the wolf{' '}<br />is back</a>
@@ -218,7 +218,7 @@ export default function Cover() {
         ) : !fixed ? (
           <div className={`lines after-card ${falling ? 'in' : ''}`} role="status">
             <p className="bar">oh no.</p>
-            <p className="label kicker">{brave ? 'brave. it grows back 1 cm a month.' : 'the fringe · cut at home, at 2am'}</p>
+            <p className="label kicker">{brave ? 'brave. it grows back 1 cm a month.' : 'the fringe, cut at home at 2am'}</p>
             <p className="display feature">{brave ? <>or we fix it{' '}<br />in 15 minutes</> : <>maybe let us{' '}<br />do it?</>}</p>
             <div className="row">
               <button className="pill hot" onClick={fix}>{brave ? 'ok fine, fix it' : 'yes please'}</button>
@@ -228,7 +228,7 @@ export default function Cover() {
         ) : (
           <div className="lines after-card in fixed" role="status">
             <p className="bar">much better.</p>
-            <p className="label kicker">the fringe · cut at grzywka</p>
+            <p className="label kicker">the fringe, cut at grzywka</p>
             <p className="display feature">fringe trims{' '}<br />are free, forever</p>
             <div className="row">
               <Link className="pill hot" href="/book/?look=fringe">book a fringe trim</Link>
@@ -242,7 +242,7 @@ export default function Cover() {
 
         <div className="cta-row">
           <Link className="pill hot big" href="/book/">book a chair ✦</Link>
-          <span className="label addr">hoża 51 · warszawa</span>
+          <span className="label addr">hoża 51, warszawa</span>
         </div>
         <div className="barcode" aria-hidden><span className="bc">*AW26*</span><span>aw26 · 49 zł</span></div>
       </div>

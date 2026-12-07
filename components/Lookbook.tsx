@@ -76,7 +76,7 @@ export default function Lookbook() {
       <div ref={scroller} className="lb-scroller" style={{ height: desk ? `${N * 100}vh` : undefined }}>
         <div className="lb-sticky">
           <div className="lb-head">
-            <p className="label" style={{ margin: 0 }}>the looks · {desk ? 'scroll to flip' : 'swipe'} · <span aria-live="polite">{pad(i + 1)} / {pad(N)}</span></p>
+            <p className="label" style={{ margin: 0 }}>the looks: {desk ? 'scroll to flip' : 'swipe'}, <span aria-live="polite">{pad(i + 1)} / {pad(N)}</span></p>
             <div className="arrows">
               <button className="pill chrome" onClick={() => go(i - 1)} disabled={i === 0} aria-label="previous look">←</button>
               <button className="pill chrome" onClick={() => go(i + 1)} disabled={i === N - 1} aria-label="next look">→</button>

@@ -43,9 +43,9 @@ export default function Prices() {
                 <h3 className="display">{t.name}</h3>
                 <Link className="pill chrome" href={`/book/?with=${t.slug}`}>book with {t.name}</Link>
               </div>
-              <p className="label">{t.role} · favourite: <Link href={`/looks/${t.fav}/`}>the {t.fav}</Link></p>
+              <p className="label">{t.role}. favourite: <Link href={`/looks/${t.fav}/`}>the {t.fav}</Link></p>
               <p>{t.line}</p>
-              <p className="label cuts">cuts: {LOOKS.filter((l) => l.by === t.slug).map((l) => l.name).join(' · ')}</p>
+              <p className="label cuts">cuts: {LOOKS.filter((l) => l.by === t.slug).map((l) => l.name).join(', ')}</p>
             </article>
           ))}
         </div>

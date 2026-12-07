@@ -86,7 +86,7 @@ export default function BlowDry() {
           <span className="meter" aria-hidden><i ref={bar} /></span>
         </div>
         <div>
-          <p className="label">★ the 22:00 blow-dry · 120 zł</p>
+          <p className="label">★ the 22:00 blow-dry, 120 zł</p>
           <h2 id="bd-title" className="display">blow-dry</h2>
           <p>open till 23:00 because nobody decides to go out at 17:00. come in flat, leave like this. hold anywhere here, the hair goes, the glitter goes. let go and it settles back down.</p>
           <button
